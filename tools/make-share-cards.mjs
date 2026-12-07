@@ -59,7 +59,7 @@ const page = (p) => `<!doctype html>
 <meta property="og:title" content="${p.name} · Megha Raykar">
 <meta property="og:description" content="${p.line}">
 <meta property="og:url" content="${SITE}/share/${p.slug}/">
-<meta property="og:image" content="${SITE}/assets/share/${p.slug}.jpg">
+<meta property="og:image" content="${SITE}/assets/share/${p.slug}-card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg">
@@ -74,7 +74,7 @@ const b = await chromium.launch({ channel: "msedge" });
 const pg = await b.newPage({ viewport: { width: 1200, height: 627 } });
 for (const p of projects) {
   await pg.setContent(card(p)); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(200);
-  await pg.screenshot({ path: path.join(root, "assets", "share", `${p.slug}.jpg`), type: "jpeg", quality: 90 });
+  await pg.screenshot({ path: path.join(root, "assets", "share", `${p.slug}-card.jpg`), type: "jpeg", quality: 90 });
   fs.mkdirSync(path.join(root, "share", p.slug), { recursive: true });
   fs.writeFileSync(path.join(root, "share", p.slug, "index.html"), page(p));
   console.log("made", p.slug);
